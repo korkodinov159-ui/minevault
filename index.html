@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MineVault — Платформа обмена файлами Minecraft</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Анимированный фон (сетка Энда) -->
+    <div class="ender-grid-bg"></div>
+    <div class="volumetric-fog"></div>
+
+    <!-- Хедер -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <div class="grass-block">
+                        <div class="grass-top"></div>
+                        <div class="grass-side"></div>
+                    </div>
+                </div>
+                <span class="logo-text">Mine<span class="logo-accent">Vault</span></span>
+            </div>
+            
+            <nav class="nav">
+                <a href="#" class="nav-link active">Главная</a>
+                <a href="external.html" class="nav-link">Каталог</a>
+                <a href="#" class="nav-link">Моды</a>
+                <a href="#" class="nav-link">Карты</a>
+                <a href="#" class="nav-link">Текстур-паки</a>
+                <a href="#" class="nav-link">Шейдеры</a>
+                <a href="#" class="nav-link">Плагины</a>
+                <a href="#" class="nav-link premium-link">
+                    <span class="premium-icon">◆</span> Премиум
+                </a>
+            </nav>
+
+            <div class="header-actions">
+                <button class="btn-search">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="M21 21l-4.35-4.35"/>
+                    </svg>
+                </button>
+                <a href="upload.html" class="btn-upload" style="display: none;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="17,8 12,3 7,8"/>
+                        <line x1="12" y1="3" x2="12" y2="15"/>
+                    </svg>
+                    Загрузить
+                </a>
+                <a href="admin.html" class="btn-admin" style="display: none;">Админ</a>
+                <div class="user-menu" style="display: none;">
+                    <span class="user-name-display"></span>
+                </div>
+                <a href="login.html" class="btn-login">Войти</a>
+                <button class="btn-logout-header" style="display: none;">Выйти</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Основной контент -->
+    <main class="main-content">
+        <!-- Hero секция -->
+        <section class="hero">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <h1 class="hero-title">
+                        <span class="hero-title-line">Твой портал в мир</span>
+                        <span class="hero-title-line highlight">Minecraft модов</span>
+                    </h1>
+                    <p class="hero-subtitle">Тысячи модов, карт, текстур и шейдеров в одном месте</p>
+                    
+                    <div class="hero-cta">
+                        <button class="btn-download-hero">
+                            <svg class="download-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="7,10 12,15 17,10"/>
+                                <line x1="12" y1="15" x2="12" y2="3"/>
+                            </svg>
+                            Начать загрузку
+                        </button>
+                        <button class="btn-explore">Исследовать</button>
+                    </div>
+                </div>
+
+                <!-- 3D сцена Minecraft -->
+                <div class="hero-scene">
+                    <div class="scene-container">
+                        <!-- Стив с алмазным мечом -->
+                        <div class="steve-figure">
+                            <div class="steve-head"></div>
+                            <div class="steve-body"></div>
+                            <div class="steve-arm left"></div>
+                            <div class="steve-arm right">
+                                <div class="diamond-sword">
+                                    <div class="sword-blade"></div>
+                                    <div class="sword-handle"></div>
+                                    <div class="sword-guard"></div>
+                                </div>
+                            </div>
+                            <div class="steve-leg left"></div>
+                            <div class="steve-leg right"></div>
+                        </div>
+
+                        <!-- Гигантская кнопка загрузки -->
+                        <div class="giant-download-btn">
+                            <div class="btn-glow"></div>
+                            <div class="btn-inner">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                    <polyline points="7,10 12,15 17,10"/>
+                                    <line x1="12" y1="15" x2="12" y2="3"/>
+                                </svg>
+                                <span>ЗАГРУЗИТЬ</span>
+                            </div>
+                        </div>
+
+                        <!-- Частицы -->
+                        <div class="particles">
+                            <span class="particle"></span>
+                            <span class="particle"></span>
+                            <span class="particle"></span>
+                            <span class="particle"></span>
+                            <span class="particle"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Секция с карточками и боковой панелью -->
+        <section class="content-section">
+            <div class="content-container">
+                <!-- Боковая панель - Топ загрузок -->
+                <aside class="sidebar">
+                    <div class="sidebar-header">
+                        <h2 class="sidebar-title">
+                            <svg class="fire-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 23c-4.97 0-9-3.58-9-8 0-2.52 1.56-5.31 4-7.23V6c0-.55.45-1 1-1s1 .45 1 1v1.23c.66-.15 1.33-.23 2-.23s1.34.08 2 .23V6c0-.55.45-1 1-1s1 .45 1 1v1.77c2.44 1.92 4 4.71 4 7.23 0 4.42-4.03 8-9 8zm-3-9c0 .55.45 1 1 1s1-.45 1-1-.45-1-1-1-1 .45-1 1zm4 0c0 .55.45 1 1 1s1-.45 1-1-.45-1-1-1-1 .45-1 1zm4 0c0 .55.45 1 1 1s1-.45 1-1-.45-1-1-1-1 .45-1 1z"/>
+                            </svg>
+                            Топ загрузок недели
+                        </h2>
+                    </div>
+                    
+                    <div class="top-downloads">
+                        <div class="top-item" data-rank="1">
+                            <div class="top-icon enchanted-book">
+                                <div class="book-glow"></div>
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                                </svg>
+                            </div>
+                            <div class="top-info">
+                                <span class="top-name">OptiFine HD</span>
+                                <span class="top-downloads-count">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                        <polyline points="7,10 12,15 17,10"/>
+                                        <line x1="12" y1="15" x2="12" y2="3"/>
+                                    </svg>
+                                    2.4M
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="top-item" data-rank="2">
+                            <div class="top-icon enchanted-book">
+                                <div class="book-glow"></div>
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                                    <path d="M2 17l10 5 10-5"/>
+                                    <path d="M2 12l10 5 10-5"/>
+                                </svg>
+                            </div>
+                            <div class="top-info">
+                                <span class="top-name">JEI</span>
+                                <span class="top-downloads-count">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                        <polyline points="7,10 12,15 17,10"/>
+                                        <line x1="12" y1="15" x2="12" y2="3"/>
+                                    </svg>
+                                    1.8M
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="top-item" data-rank="3">
+                            <div class="top-icon enchanted-book">
+                                <div class="book-glow"></div>
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="3"/>
+                                    <path d="M12 1v6m0 6v6m8.66-10.66l-4.24 4.24m-4.24 4.24l-4.24 4.24m10.66-2.82l-4.24-4.24m-4.24-4.24L3.34 3.34"/>
+                                </svg>
+                            </div>
+                            <div class="top-info">
+                                <span class="top-name">Create Mod</span>
+                                <span class="top-downloads-count">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                        <polyline points="7,10 12,15 17,10"/>
+                                        <line x1="12" y1="15" x2="12" y2="3"/>
+                                    </svg>
+                                    1.5M
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="top-item" data-rank="4">
+                            <div class="top-icon enchanted-book">
+                                <div class="book-glow"></div>
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                                </svg>
+                            </div>
+                            <div class="top-info">
+                                <span class="top-name">Tinkers' Construct</span>
+                                <span class="top-downloads-count">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                        <polyline points="7,10 12,15 17,10"/>
+                                        <line x1="12" y1="15" x2="12" y2="3"/>
+                                    </svg>
+                                    1.2M
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="top-item" data-rank="5">
+                            <div class="top-icon enchanted-book">
+                                <div class="book-glow"></div>
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/>
+                                </svg>
+                            </div>
+                            <div class="top-info">
+                                <span class="top-name">Biomes O' Plenty</span>
+                                <span class="top-downloads-count">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                        <polyline points="7,10 12,15 17,10"/>
+                                        <line x1="12" y1="15" x2="12" y2="3"/>
+                                    </svg>
+                                    980K
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="btn-view-all">Показать все</button>
+                </aside>
+
+                <!-- Сетка карточек файлов -->
+                <div class="files-grid-section">
+                    <div class="files-header">
+                        <h2 class="files-title">Популярные файлы</h2>
+                        <div class="files-filters">
+                            <button class="filter-btn active">Все</button>
+                            <button class="filter-btn">Моды</button>
+                            <button class="filter-btn">Карты</button>
+                            <button class="filter-btn">Текстуры</button>
+                            <button class="filter-btn">Плагины</button>
+                        </div>
+                    </div>
+
+                    <div class="files-grid">
+                        <!-- Карточка 1 -->
+                        <div class="file-card">
+                            <div class="card-preview">
+                                <div class="preview-glow"></div>
+                                <div class="preview-icon glowing-pickaxe">
+                                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                        <path d="M14.5 2L22 9.5L19 12.5L11.5 5L14.5 2Z"/>
+                                        <path d="M2 22L11.5 12.5L14.5 15.5L5 25L2 22Z"/>
+                                        <line x1="11.5" y1="12.5" x2="14.5" y2="15.5"/>
+                                    </svg>
+                                </div>
+                                <div class="card-badge">Мод</div>
+                            </div>
+                            <div class="card-content">
+                                <h3 class="card-title">Better Mining</h3>
+                                <p class="card-description">Улучшенная механика добычи руды с новыми инструментами</p>
+                                <div class="card-meta">
+                                    <span class="version-tag">1.20.1</span>
+                                    <span class="card-author">by CraftMaster</span>
+                                </div>
+                                <button class="btn-download">
+                                    <svg class="diamond-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M12 2L4 8l8 14 8-14L12 2z"/>
+                                    </svg>
+                                    Скачать
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Карточка 2 -->
+                        <div class="file-card">
+                            <div class="card-preview">
+                                <div class="preview-glow"></div>
+                                <div class="preview-icon glowing-sword">
+                                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                        <path d="M14.5 17.5L3 6V3h3l11.5 11.5"/>
+                                        <path d="M13 19l6-6"/>
+                                        <path d="M16 16l4 4"/>
+                                        <path d="M19 21l2-2"/>
+                                    </svg>
+                                </div>
+                                <div class="card-badge">Мод</div>
+                            </div>
+                            <div class="card-content">
+                                <h3 class="card-title">Combat Plus</h3>
+                                <p class="card-description">Новая система боя с комбо-атаками и оружием</p>
+                                <div class="card-meta">
+                                    <span class="version-tag">1.20.1</span>
+                                    <span class="card-author">by WarLord</span>
+                                </div>
+                                <button class="btn-download">
+                                    <svg class="diamond-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M12 2L4 8l8 14 8-14L12 2z"/>
+                                    </svg>
+                                    Скачать
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Карточка 3 -->
+                        <div class="file-card">
+                            <div class="card-preview">
+                                <div class="preview-glow"></div>
+                                <div class="preview-icon glowing-map">
+                                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                        <polygon points="1,6 1,22 8,18 8,22 15,18 15,22 23,18 23,2 16,6 16,2 9,6 9,2 1,6"/>
+                                        <line x1="8" y1="6" x2="8" y2="22"/>
+                                        <line x1="16" y1="6" x2="16" y2="22"/>
+                                    </svg>
+                                </div>
+                                <div class="card-badge">Карта</div>
+                            </div>
+                            <div class="card-content">
+                                <h3 class="card-title">Sky Kingdom</h3>
+                                <p class="card-description">Эпическая карта на выживание в небесных островах</p>
+                                <div class="card-meta">
+                                    <span class="version-tag">1.20</span>
+                                    <span class="card-author">by MapMaker</span>
+                                </div>
+                                <button class="btn-download">
+                                    <svg class="diamond-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M12 2L4 8l8 14 8-14L12 2z"/>
+                                    </svg>
+                                    Скачать
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Карточка 4 -->
+                        <div class="file-card">
+                            <div class="card-preview">
+                                <div class="preview-glow"></div>
+                                <div class="preview-icon glowing-texture">
+                                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                        <rect x="3" y="3" width="18" height="18" rx="2"/>
+                                        <path d="M3 9h18"/>
+                                        <path d="M9 21V9"/>
+                                    </svg>
+                                </div>
+                                <div class="card-badge">Текстуры</div>
+                            </div>
+                            <div class="card-content">
+                                <h3 class="card-title">Faithful 32x</h3>
+                                <p class="card-description">Классический текстур-пак с улучшенной детализацией</p>
+                                <div class="card-meta">
+                                    <span class="version-tag">1.20.1</span>
+                                    <span class="card-author">by Faithful Team</span>
+                                </div>
+                                <button class="btn-download">
+                                    <svg class="diamond-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M12 2L4 8l8 14 8-14L12 2z"/>
+                                    </svg>
+                                    Скачать
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Карточка 5 -->
+                        <div class="file-card">
+                            <div class="card-preview">
+                                <div class="preview-glow"></div>
+                                <div class="preview-icon glowing-shader">
+                                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                        <circle cx="12" cy="12" r="10"/>
+                                        <path d="M12 2a10 10 0 0 1 10 10"/>
+                                        <path d="M12 12l4-4"/>
+                                        <path d="M12 12l-3 5"/>
+                                    </svg>
+                                </div>
+                                <div class="card-badge">Шейдер</div>
+                            </div>
+                            <div class="card-content">
+                                <h3 class="card-title">BSL Shaders</h3>
+                                <p class="card-description">Красивые шейдеры с реалистичным освещением</p>
+                                <div class="card-meta">
+                                    <span class="version-tag">1.20+</span>
+                                    <span class="card-author">by BSL</span>
+                                </div>
+                                <button class="btn-download">
+                                    <svg class="diamond-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M12 2L4 8l8 14 8-14L12 2z"/>
+                                    </svg>
+                                    Скачать
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Карточка 6 -->
+                        <div class="file-card">
+                            <div class="card-preview">
+                                <div class="preview-glow"></div>
+                                <div class="preview-icon glowing-mod">
+                                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                        <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                                        <path d="M2 17l10 5 10-5"/>
+                                        <path d="M2 12l10 5 10-5"/>
+                                    </svg>
+                                </div>
+                                <div class="card-badge">Мод</div>
+                            </div>
+                            <div class="card-content">
+                                <h3 class="card-title">Storage Drawers</h3>
+                                <p class="card-description">Система компактного хранения предметов</p>
+                                <div class="card-meta">
+                                    <span class="version-tag">1.20.1</span>
+                                    <span class="card-author">by Texelsoul</span>
+                                </div>
+                                <button class="btn-download">
+                                    <svg class="diamond-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M12 2L4 8l8 14 8-14L12 2z"/>
+                                    </svg>
+                                    Скачать
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Карточка 7 - Плагин -->
+                        <div class="file-card" data-category="plugins">
+                            <div class="card-preview">
+                                <div class="preview-glow"></div>
+                                <div class="preview-icon glowing-plugin">
+                                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/>
+                                        <circle cx="12" cy="12" r="3"/>
+                                        <path d="M12 2v4m0 12v4m10-10h-4M6 12H2"/>
+                                    </svg>
+                                </div>
+                                <div class="card-badge">Плагин</div>
+                            </div>
+                            <div class="card-content">
+                                <h3 class="card-title">EssentialsX</h3>
+                                <p class="card-description">Набор необходимых плагинов для сервера: телепортация, экономика, чат</p>
+                                <div class="card-meta">
+                                    <span class="version-tag">1.20.x</span>
+                                    <span class="card-author">by EssentialsX</span>
+                                </div>
+                                <button class="btn-download">
+                                    <svg class="diamond-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M12 2L4 8l8 14 8-14L12 2z"/>
+                                    </svg>
+                                    Скачать
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Карточка 8 - Плагин -->
+                        <div class="file-card" data-category="plugins">
+                            <div class="card-preview">
+                                <div class="preview-glow"></div>
+                                <div class="preview-icon glowing-plugin">
+                                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                        <rect x="4" y="4" width="16" height="16" rx="2"/>
+                                        <rect x="9" y="9" width="6" height="6"/>
+                                        <line x1="9" y1="1" x2="9" y2="4"/>
+                                        <line x1="15" y1="1" x2="15" y2="4"/>
+                                        <line x1="9" y1="20" x2="9" y2="23"/>
+                                        <line x1="15" y1="20" x2="15" y2="23"/>
+                                    </svg>
+                                </div>
+                                <div class="card-badge">Плагин</div>
+                            </div>
+                            <div class="card-content">
+                                <h3 class="card-title">WorldEdit</h3>
+                                <p class="card-description">Инструмент для редактирования мира: копирование, вставка, генерация</p>
+                                <div class="card-meta">
+                                    <span class="version-tag">1.20.4</span>
+                                    <span class="card-author">by EngineHub</span>
+                                </div>
+                                <button class="btn-download">
+                                    <svg class="diamond-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M12 2L4 8l8 14 8-14L12 2z"/>
+                                    </svg>
+                                    Скачать
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Карточка 9 - Плагин -->
+                        <div class="file-card" data-category="plugins">
+                            <div class="card-preview">
+                                <div class="preview-glow"></div>
+                                <div class="preview-icon glowing-plugin">
+                                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                                        <path d="M12 8v4m0 4h.01"/>
+                                    </svg>
+                                </div>
+                                <div class="card-badge">Плагин</div>
+                            </div>
+                            <div class="card-content">
+                                <h3 class="card-title">LuckPerms</h3>
+                                <p class="card-description">Система разрешений и управления правами игроков</p>
+                                <div class="card-meta">
+                                    <span class="version-tag">1.19+</span>
+                                    <span class="card-author">by LuckDev</span>
+                                </div>
+                                <button class="btn-download">
+                                    <svg class="diamond-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M12 2L4 8l8 14 8-14L12 2z"/>
+                                    </svg>
+                                    Скачать
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="btn-load-more">Загрузить ещё</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <div class="footer-logo">
+                    <span class="logo-text">Mine<span class="logo-accent">Vault</span></span>
+                </div>
+                <p class="footer-description">Лучшая платформа для обмена файлами Minecraft</p>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Навигация</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Главная</a></li>
+                    <li><a href="#">Моды</a></li>
+                    <li><a href="#">Карты</a></li>
+                    <li><a href="#">Текстур-паки</a></li>
+                    <li><a href="#">Шейдеры</a></li>
+                    <li><a href="#">Плагины</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Сообщество</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Discord</a></li>
+                    <li><a href="#">Форум</a></li>
+                    <li><a href="#">GitHub</a></li>
+                    <li><a href="#">Twitter</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Поддержка</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Помощь</a></li>
+                    <li><a href="#">Правила</a></li>
+                    <li><a href="#">Конфиденциальность</a></li>
+                    <li><a href="#">Контакты</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 MineVault. Не связано с Mojang Studios.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

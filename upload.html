@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Загрузка ресурса — MineVault</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <!-- Анимированный фон -->
+    <div class="ender-grid-bg"></div>
+    <div class="volumetric-fog"></div>
+
+    <!-- Хедер -->
+    <header class="header">
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <div class="grass-block">
+                        <div class="grass-top"></div>
+                        <div class="grass-side"></div>
+                    </div>
+                </div>
+                <span class="logo-text">Mine<span class="logo-accent">Vault</span></span>
+            </a>
+            
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Главная</a>
+                <a href="index.html#mods" class="nav-link">Моды</a>
+                <a href="index.html#maps" class="nav-link">Карты</a>
+                <a href="index.html#textures" class="nav-link">Текстур-паки</a>
+                <a href="index.html#shaders" class="nav-link">Шейдеры</a>
+            </nav>
+
+            <div class="header-actions">
+                <div class="user-info" id="userInfo" style="display: none;">
+                    <span class="user-name"></span>
+                </div>
+                <button class="btn-logout" id="logoutBtn" style="display: none;">Выйти</button>
+                <a href="login.html" class="btn-login" id="loginBtn">Войти</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Страница загрузки -->
+    <main class="upload-page">
+        <div class="upload-container">
+            <div class="upload-card">
+                <div class="upload-header">
+                    <h1>Загрузить ресурс</h1>
+                    <p>Поделитесь своим творением с сообществом Minecraft</p>
+                </div>
+
+                <form id="uploadForm" class="upload-form">
+                    <div class="form-group">
+                        <label for="uploadTitle">Название ресурса *</label>
+                        <input type="text" id="uploadTitle" name="title" required placeholder="Например: Better Mining Mod">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="uploadCategory">Категория *</label>
+                            <select id="uploadCategory" name="category" required>
+                                <option value="">Выберите категорию</option>
+                                <option value="mods">Моды</option>
+                                <option value="maps">Карты</option>
+                                <option value="texture-packs">Текстур-паки</option>
+                                <option value="shaders">Шейдеры</option>
+                                <option value="plugins">Плагины</option>
+                                <option value="other">Другое</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="uploadVersion">Версия Minecraft</label>
+                            <input type="text" id="uploadVersion" name="version" placeholder="Например: 1.20.1">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="uploadDescription">Описание</label>
+                        <textarea id="uploadDescription" name="description" rows="5" placeholder="Опишите ваш ресурс: что он добавляет, как работает, особенности использования..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Файл ресурса *</label>
+                        <div class="file-drop-zone" id="fileDropZone">
+                            <svg class="file-icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="17,8 12,3 7,8"/>
+                                <line x1="12" y1="3" x2="12" y2="15"/>
+                            </svg>
+                            <p>Перетащите файл сюда или <span class="file-link">выберите файл</span></p>
+                            <span class="file-hint">.jar, .zip, .mcworld, .mcpack (макс. 50MB)</span>
+                            <input type="file" id="uploadFile" name="file" accept=".jar,.zip,.png,.mcworld,.mcpack,.mcaddon" hidden>
+                        </div>
+                        <div class="file-info" id="fileInfo" style="display: none;">
+                            <span class="file-name"></span>
+                            <span class="file-size"></span>
+                            <button type="button" class="file-remove" onclick="removeFile()">✕</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Изображение превью (рекомендуется)</label>
+                        <div class="file-drop-zone" id="previewDropZone">
+                            <svg class="file-icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                                <circle cx="8.5" cy="8.5" r="1.5"/>
+                                <polyline points="21,15 16,10 5,21"/>
+                            </svg>
+                            <p>Перетащите изображение или <span class="file-link">выберите файл</span></p>
+                            <span class="file-hint">.png, .jpg (рекомендуется 512x512)</span>
+                            <input type="file" id="uploadPreview" name="preview" accept="image/*" hidden>
+                        </div>
+                        <div class="file-info" id="previewInfo" style="display: none;">
+                            <span class="file-name"></span>
+                            <button type="button" class="file-remove" onclick="removePreview()">✕</button>
+                        </div>
+                    </div>
+
+                    <div class="upload-rules">
+                        <h4>Правила загрузки:</h4>
+                        <ul>
+                            <li>Загружайте только свои собственные работы или материалы с открытой лицензией</li>
+                            <li>Не загружайте вредоносное ПО или файлы, нарушающие работу игры</li>
+                            <li>Опишите функционал вашего ресурса честно и подробно</li>
+                            <li>Укажите совместимые версии Minecraft</li>
+                        </ul>
+                    </div>
+
+                    <div id="uploadError" class="error-message" style="display: none;"></div>
+                    <div id="uploadSuccess" class="success-message" style="display: none;"></div>
+
+                    <button type="submit" class="btn-submit-upload">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="17,8 12,3 7,8"/>
+                            <line x1="12" y1="3" x2="12" y2="15"/>
+                        </svg>
+                        Загрузить на модерацию
+                    </button>
+                </form>
+            </div>
+
+            <!-- Информация -->
+            <div class="upload-info">
+                <div class="info-card">
+                    <h3>Как это работает?</h3>
+                    <div class="info-steps">
+                        <div class="info-step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <strong>Заполните форму</strong>
+                                <p>Укажите название, категорию и описание вашего ресурса</p>
+                            </div>
+                        </div>
+                        <div class="info-step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <strong>Загрузите файлы</strong>
+                                <p>Прикрепите файл ресурса и изображение превью</p>
+                            </div>
+                        </div>
+                        <div class="info-step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <strong>Ожидайте проверки</strong>
+                                <p>Модератор проверит ресурс на соответствие правилам</p>
+                            </div>
+                        </div>
+                        <div class="info-step">
+                            <div class="step-number">4</div>
+                            <div class="step-content">
+                                <strong>Публикация</strong>
+                                <p>После одобрения ресурс появится в каталоге</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-card stats">
+                    <h3>Статистика платформы</h3>
+                    <div class="upload-stats">
+                        <div class="upload-stat">
+                            <span class="stat-value" id="statResources">0</span>
+                            <span class="stat-label">Ресурсов</span>
+                        </div>
+                        <div class="upload-stat">
+                            <span class="stat-value" id="statDownloads">0</span>
+                            <span class="stat-label">Загрузок</span>
+                        </div>
+                        <div class="upload-stat">
+                            <span class="stat-value" id="statUsers">0</span>
+                            <span class="stat-label">Пользователей</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="upload.js"></script>
+</body>
+</html>
